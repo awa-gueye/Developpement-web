@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroValue SA - Contact</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- En-tête avec logo et navigation -->
+    <header>
+        <div class="container header-flex">
+            <div class="logo-text-logo">
+                <div class="logo">
+                    <img src="img/logo.png" alt="Logo AgroValue SA">
+                </div>
+                <div class="logo-text">
+                    <h1>AgroValue SA</h1>
+                    <p class="tagline"><em>L'excellence agroalimentaire</em></p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="presentation.html">Présentation</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section Contact -->
+    <section class="contact-section">
+        <div class="container">
+            <h2>Contactez-nous</h2>
+            <p class="intro-text">Vous avez une question, une demande ou souhaitez en savoir plus sur nos produits ? Notre équipe est à votre disposition pour vous répondre dans les meilleurs délais.</p>
+
+            <div class="contact-content">
+                <!-- Formulaire de contact -->
+                <div class="contact-form-wrapper">
+                    <h3>Formulaire de Contact</h3>
+                    <form id="contactForm" novalidate>
+                        
+                        <!-- Nom complet -->
+                        <div class="form-group">
+                            <label for="nom">Nom complet <span class="required">*</span></label>
+                            <input type="text" id="nom" name="nom" required>
+                            <span class="error-message" id="nom-error"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">Email <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message" id="email-error"></span>
+                        </div>
+
+                        <!-- Téléphone -->
+                        <div class="form-group">
+                            <label for="telephone">Téléphone <span class="required">*</span></label>
+                            <input type="tel" id="telephone" name="telephone" required>
+                            <span class="error-message" id="telephone-error"></span>
+                        </div>
+
+                        <!-- Sujet de contact -->
+                        <div class="form-group">
+                            <label for="sujet">Sujet de contact <span class="required">*</span></label>
+                            <select id="sujet" name="sujet" required>
+                                <option value="">-- Sélectionnez un sujet --</option>
+                                <option value="information">Demande d'information</option>
+                                <option value="support">Support technique</option>
+                                <option value="reclamation">Réclamation</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                            <span class="error-message" id="sujet-error"></span>
+                        </div>
+
+                        <!-- Champs conditionnels -->
+                        <!-- Champ pour Demande d'information -->
+                        <div class="form-group conditional-field" id="field-domaine" style="display: none;">
+                            <label for="domaine">Domaine d'intérêt <span class="required">*</span></label>
+                            <input type="text" id="domaine" name="domaine">
+                            <span class="error-message" id="domaine-error"></span>
+                        </div>
+
+                        <!-- Champs pour Support technique -->
+                        <div class="form-group conditional-field" id="field-ticket" style="display: none;">
+                            <label for="ticket">Numéro de ticket <span class="required">*</span></label>
+                            <input type="text" id="ticket" name="ticket">
+                            <span class="error-message" id="ticket-error"></span>
+                        </div>
+
+                        <div class="form-group conditional-field" id="field-urgence" style="display: none;">
+                            <label for="urgence">Niveau d'urgence <span class="required">*</span></label>
+                            <select id="urgence" name="urgence">
+                                <option value="">-- Sélectionnez --</option>
+                                <option value="faible">Faible</option>
+                                <option value="moyen">Moyen</option>
+                                <option value="eleve">Élevé</option>
+                                <option value="critique">Critique</option>
+                            </select>
+                            <span class="error-message" id="urgence-error"></span>
+                        </div>
+
+                        <!-- Champ pour Réclamation -->
+                        <div class="form-group conditional-field" id="field-date-incident" style="display: none;">
+                            <label for="dateIncident">Date de l'incident <span class="required">*</span></label>
+                            <input type="date" id="dateIncident" name="dateIncident">
+                            <span class="error-message" id="dateIncident-error"></span>
+                        </div>
+
+                        <!-- Champ pour Autre -->
+                        <div class="form-group conditional-field" id="field-precision" style="display: none;">
+                            <label for="precision">Précisez votre demande <span class="required">*</span></label>
+                            <input type="text" id="precision" name="precision" placeholder="Veuillez préciser le motif de votre contact">
+                            <span class="error-message" id="precision-error"></span>
+                        </div>
+
+                        <!-- Type de demande (Radio buttons) -->
+                        <div class="form-group">
+                            <label>Type de demande <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="typeDemande" value="professionnel" required>
+                                    <span>Professionnel</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="typeDemande" value="particulier" required>
+                                    <span>Particulier</span>
+                                </label>
+                            </div>
+                            <span class="error-message" id="typeDemande-error"></span>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="form-group">
+                            <label for="message">Message <span class="required">*</span></label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                            <span class="error-message" id="message-error"></span>
+                        </div>
+
+                        <!-- Bouton de soumission -->
+                        <div class="form-group">
+                            <button type="submit" class="btn-submit">Envoyer le message</button>
+                        </div>
+
+                    </form>
+
+                    <!-- Message de succès (caché par défaut) -->
+                    <div id="successMessage" class="success-message" style="display: none;">
+                        <h3>Message envoyé avec succès !</h3>
+                        <div id="recapitulatif"></div>
+                    </div>
+                </div>
+
+                <!-- Informations de contact -->
+                <div class="contact-info">
+                    <h3>Nos Coordonnées</h3>
+                    <div class="info-item">
+                        <h4>Adresse</h4>
+                        <p>Zone Industrielle de Dakar<br>BP 12345, Dakar<br>Sénégal</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Téléphone</h4>
+                        <p>+221 33 123 45 67<br>+221 77 987 65 43</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Email</h4>
+                        <p>contact@agrovalue.sn<br>info@agrovalue.sn</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Horaires d'ouverture</h4>
+                        <p>Lundi - Vendredi : 8h00 - 18h00<br>Samedi : 9h00 - 13h00<br>Dimanche : Fermé</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AgroValue SA</h3>
+                    <p>Excellence agroalimentaire depuis 2009</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: contact@agrovalue.sn</p>
+                    <p>Téléphone: +221 33 123 45 67</p>
+                    <p>Adresse: Zone Industrielle de Dakar, Sénégal</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horaires</h3>
+                    <p>Lundi - Vendredi: 8h00 - 18h00</p>
+                    <p>Samedi: 9h00 - 13h00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AgroValue SA. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
